@@ -1,5 +1,4 @@
-﻿
-namespace LoanHubAPI
+﻿namespace LoanHubAPI
 {
     public class Program
     {
@@ -7,15 +6,13 @@ namespace LoanHubAPI
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Dodaj kontrolery
             builder.Services.AddControllers();
 
-            // Dodaj Swaggera
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
-            // 🔹 Zarejestruj nasz serwis LoanOfferService
-            builder.Services.AddSingleton<LoanHubAPI.Services.LoanOfferService>();
+            builder.Services.AddSingleton<LoanHubAPI.Repositories.ILoanOfferRepository, LoanHubAPI.Repositories.InMemoryLoanOfferRepository>();
+            builder.Services.AddSingleton<LoanHubAPI.Services.ILoanOfferService, LoanHubAPI.Services.LoanOfferService>();
 
             var app = builder.Build();
 
@@ -28,8 +25,8 @@ namespace LoanHubAPI
             app.UseHttpsRedirection();
             app.UseAuthorization();
             app.MapControllers();
-            app.Run();
 
+            app.Run();
         }
     }
 }

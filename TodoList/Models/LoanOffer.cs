@@ -8,7 +8,5 @@
         public int MaxAmount { get; set; }
         public int DurationMonths { get; set; }
         public double Commission { get; set; }
-
-
     }
 }

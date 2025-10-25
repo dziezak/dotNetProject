@@ -8,9 +8,9 @@ namespace LoanHubAPI.Controllers
     [Route("api/[controller]")]
     public class LoanOffersController : ControllerBase
     {
-        private readonly LoanOfferService _service;
+        private readonly ILoanOfferService _service;
 
-        public LoanOffersController(LoanOfferService service)
+        public LoanOffersController(ILoanOfferService service)
         {
             _service = service;
         }
@@ -44,5 +44,19 @@ namespace LoanHubAPI.Controllers
                 return NotFound();
             return NoContent();
         }
+
+        [HttpPut("{id}")]
+        public IActionResult Update(int id, LoanOffer updatedOffer)
+        {
+            if (id != updatedOffer.Id)
+                return BadRequest("Id w ścieżce i obiekcie muszą być takie same.");
+
+            var result = _service.Update(updatedOffer);
+            if (!result)
+                return NotFound();
+
+            return NoContent();
+        }
+
     }
 }
